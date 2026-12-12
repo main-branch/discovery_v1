@@ -197,7 +197,21 @@ Convenience methods are been added to `Google::Apis::DiscoveryV1::RestDescriptio
 
 After checking out the repo, run `bin/setup` to install dependencies. Then, run `rake spec` to run the tests. You can also run `bin/console` for an interactive prompt that will allow you to experiment.
 
-To install this gem onto your local machine, run `bundle exec rake install`. To release a new version, update the version number in `version.rb`, and then run `bundle exec rake release`, which will create a git tag for the version, push git commits and the created tag, and push the `.gem` file to [rubygems.org](https://rubygems.org).
+To install this gem onto your local machine, run `bundle exec rake install`.
+
+### Releasing
+
+Releases are automated; do not edit `version.rb` or run `rake release` by hand.
+
+On every push to `main`, the [Release Gem
+workflow](.github/workflows/release.yml) runs
+[release-please](https://github.com/googleapis/release-please), which opens or
+updates a release pull request. That pull request sets the next version from the
+Conventional Commit messages merged since the last release and updates
+`version.rb` and `CHANGELOG.md` to match.
+
+Merging the release pull request creates the version tag and the GitHub release,
+and publishes the gem to [rubygems.org](https://rubygems.org).
 
 ## Contributing
 
